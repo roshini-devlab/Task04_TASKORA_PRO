@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171512" />
+    <title>TASKORA — Make Every Moment Count</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a href="#" class="brand">
+          <span class="brand-mark">T</span>
+          <span>TASKORA<small>PERSONAL WORKSPACE</small></span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+        <nav class="nav-links">
+          <button class="nav-link active" data-filter="all">
+            <span>◈</span> Overview
+            <span class="nav-count" id="allCount">0</span>
+          </button>
+          <button class="nav-link" data-filter="today">
+            <span>◷</span> Today
+          </button>
+          <button class="nav-link" data-filter="upcoming">
+            <span>▦</span> Upcoming
+          </button>
+          <button class="nav-link" data-filter="completed">
+            <span>✓</span> Completed
+          </button>
+        </nav>
+
+        <div class="side-label category-label">COLLECTIONS</div>
+        <nav class="nav-links">
+          <button class="nav-link" data-filter="Study">
+            <span>✳</span> Study
+          </button>
+          <button class="nav-link" data-filter="Work">
+            <span>◇</span> Work
+          </button>
+          <button class="nav-link" data-filter="Personal">
+            <span>✦</span> Personal
+          </button>
+          <button class="nav-link" data-filter="Other">
+            <span>○</span> Other
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="mini-focus">
+            <span class="eyebrow">A LITTLE REMINDER</span>
+            <p>Progress is made one task at a time.</p>
+            <span class="focus-star">✳</span>
+          </div>
+          <button class="nav-link" id="focusBtn">
+            <span>◉</span> Focus mode
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="menuBtn" aria-label="Open menu">
+            ☰
+          </button>
+          <div class="breadcrumb">MY WORKSPACE <span>/</span> OVERVIEW</div>
+          <div class="top-actions">
+            <span class="live-dot"></span>
+            <span class="today-label" id="todayLabel"></span>
+            <button class="icon-btn" id="themeBtn" title="Toggle appearance">
+              ☼
+            </button>
+          </div>
+        </header>
+
+        <section class="welcome-section">
+          <div>
+            <div class="eyebrow">YOUR PERSONAL COMMAND CENTRE</div>
+            <h1>Make room for<br /><em>what matters.</em></h1>
+            <p class="welcome-sub">
+              A clearer mind begins with a clearer plan.
+            </p>
+          </div>
+          <div class="welcome-art">
+            <div class="sun-orbit orbit-one"></div>
+            <div class="sun-orbit orbit-two"></div>
+            <div class="sun-core">T</div>
+            <span class="art-caption">YOUR DAY<br />YOUR PACE</span>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>TOTAL TASKS</span><span>◈</span></div>
+            <strong id="totalStat">0</strong>
+            <small>Everything on your list</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>COMPLETED</span><span>✓</span></div>
+            <strong id="completedStat">0</strong>
+            <small>Tasks you've finished</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>IN PROGRESS</span><span>◷</span></div>
+            <strong id="pendingStat">0</strong>
+            <small>Still waiting for you</small>
+          </article>
+          <article class="stat-card accent-stat">
+            <div class="stat-top">
+              <span>COMPLETION RATE</span><span>✳</span>
+            </div>
+            <strong id="rateStat">0%</strong>
+            <small>Your overall progress</small>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div class="task-panel panel">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">THE ACTION LIST</div>
+                <h2 id="listTitle">
+                  All tasks<span class="heading-dot">.</span>
+                </h2>
+              </div>
+              <button class="primary-btn" id="addBtn">
+                <span>＋</span> New task
+              </button>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-box">
+                <span>⌕</span>
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Search your tasks..."
+                />
+              </div>
+              <select id="sortSelect" aria-label="Sort tasks">
+                <option value="created">Recently added</option>
+                <option value="date">Due date</option>
+                <option value="priority">Priority</option>
+                <option value="title">Alphabetical</option>
+              </select>
+            </div>
+
+            <div class="filter-chips">
+              <button class="chip active" data-status="all">All</button>
+              <button class="chip" data-status="pending">Pending</button>
+              <button class="chip" data-status="completed">Completed</button>
+            </div>
+
+            <div class="task-list" id="taskList"></div>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">✳</div>
+              <h3>A fresh page.</h3>
+              <p>No tasks here yet. Add something meaningful to begin.</p>
+              <button class="text-btn" id="emptyAddBtn">
+                Create your first task →
+              </button>
+            </div>
+          </div>
+
+          <aside class="right-column">
+            <div class="panel progress-panel">
+              <div class="eyebrow">YOUR MOMENTUM</div>
+              <h2>Daily progress<span class="heading-dot">.</span></h2>
+              <div class="progress-ring" id="progressRing">
+                <div class="ring-center">
+                  <strong id="ringPercent">0%</strong>
+                  <small>COMPLETED</small>
+                </div>
+              </div>
+              <p class="progress-message" id="progressMessage">
+                Every small step counts.
+              </p>
+              <div class="progress-meta">
+                <span>Completed today</span>
+                <strong id="todayProgress">0 / 0</strong>
+              </div>
+              <div class="progress-track"><div id="progressBar"></div></div>
+            </div>
+
+            <div class="panel upcoming-panel">
+              <div class="panel-heading compact-heading">
+                <div>
+                  <div class="eyebrow">COMING UP</div>
+                  <h2>Next in line<span class="heading-dot">.</span></h2>
+                </div>
+                <span class="small-symbol">↗</span>
+              </div>
+              <div id="upcomingList" class="upcoming-list"></div>
+            </div>
+
+            <div class="quote-card">
+              <span class="quote-mark">“</span>
+              <p>Focus on the step in front of you, not the whole staircase.</p>
+              <small>THE TASKORA NOTEBOOK</small>
+            </div>
+          </aside>
+        </section>
+
+        <footer class="footer">
+          <span>TASKORA © 2026</span>
+          <span>DESIGNED FOR INTENTIONAL DAYS <b>✳</b></span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- TASK MODAL -->
+    <div class="modal-overlay" id="taskModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <div class="eyebrow">MAKE IT HAPPEN</div>
+            <h2 id="modalTitle">
+              Create a task<span class="heading-dot">.</span>
+            </h2>
+          </div>
+          <button class="icon-btn close-btn" id="closeModal" aria-label="Close">
+            ×
+          </button>
+        </div>
+
+        <form id="taskForm">
+          <input type="hidden" id="taskId" />
+          <label for="taskTitle">Task title</label>
+          <input
+            id="taskTitle"
+            type="text"
+            maxlength="90"
+            placeholder="What needs your attention?"
+            required
+          />
+
+          <label for="taskDescription"
+            >A little detail <span class="optional">OPTIONAL</span></label
+          >
+          <textarea
+            id="taskDescription"
+            maxlength="250"
+            placeholder="Add a note or a reminder..."
+            rows="3"
+          ></textarea>
+
+          <div class="form-row">
+            <div>
+              <label for="taskCategory">Collection</label>
+              <select id="taskCategory">
+                <option>Study</option>
+                <option>Work</option>
+                <option>Personal</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority">
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="taskDate">Due date</label>
+              <input id="taskDate" type="date" />
+            </div>
+            <div>
+              <label for="taskTime">Due time</label>
+              <input id="taskTime" type="time" />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="cancelBtn">
+              Cancel
+            </button>
+            <button type="submit" class="primary-btn" id="saveBtn">
+              Save task ↗
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- FOCUS MODE -->
+    <div class="focus-overlay" id="focusOverlay">
+      <button class="icon-btn focus-close" id="closeFocus">×</button>
+      <div class="eyebrow">TASKORA / FOCUS SESSION</div>
+      <div class="focus-symbol">✳</div>
+      <h1>One thing.<br /><em>All your attention.</em></h1>
+      <p>Choose a task from your list and give it your attention.</p>
+      <select id="focusTaskSelect"></select>
+      <div class="focus-clock" id="focusClock">25:00</div>
+      <div class="focus-controls">
+        <button class="primary-btn" id="focusStart">Start focus</button>
+        <button class="secondary-btn" id="focusReset">Reset</button>
+      </div>
+      <small class="focus-note">A gentle 25-minute focus session.</small>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
